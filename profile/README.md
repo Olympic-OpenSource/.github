@@ -12,7 +12,7 @@
 
 *"Hạ tầng lõi bất biến — Dập tắt Shadow IT — Tối ưu chi phí Cloud & SaaS bằng Trí tuệ Nhân tạo"*
 
-[![Website](https://img.shields.io/badge/Cổng%20Web-Vercel%20Live-22c55e?logo=vercel)](https://itasset-dxos-frontend-2r9b.vercel.app/)
+[![Website](https://img.shields.io/badge/Cổng%20Web-Live%20HTTPS-22c55e)](https://103.82.27.179.nip.io/)
 [![Docs](https://img.shields.io/badge/Tài%20liệu-GitHub%20Pages-0ea5e9?logo=github)](https://olympic-opensource.github.io/itasset-document/)
 [![Architecture](https://img.shields.io/badge/Kiến%20trúc-H--P--D--I-3b82f6)](#2-kiến-trúc-hệ-thống-h-p-d-i)
 [![License](https://img.shields.io/badge/Giấy%20phép-Apache%202.0-blue)](../LICENSE)
@@ -28,7 +28,7 @@
 >
 > **Chuẩn hóa hạ tầng lõi chuyển đổi số** • **Chấm dứt thất thoát chi phí Cloud & SaaS** • **Kiểm toán bất biến minh bạch 100%**
 >
-> - **Cổng Web Trực Tuyến:** [https://itasset-dxos-frontend-2r9b.vercel.app/](https://itasset-dxos-frontend-2r9b.vercel.app/)
+> - **Cổng Web Trực Tuyến:** [https://103.82.27.179.nip.io/](https://103.82.27.179.nip.io/)
 > - **Tài Liệu Kỹ Thuật Tập Trung:** [https://olympic-opensource.github.io/itasset-document/](https://olympic-opensource.github.io/itasset-document/)
 
 ---

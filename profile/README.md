@@ -537,7 +537,7 @@ Các thành viên trực tiếp xây dựng và duy trì 4 kho mã nguồn của
 
 <div align="center">
 
-**ITAsset & FinOps DX-OS — Minh bạch mọi tài sản. Triệt tiêu mọi lãng phí.**
+### **ITAsset & FinOps DX-OS — Minh bạch mọi tài sản. Triệt tiêu mọi lãng phí.**
 
 *Phát triển bởi nhóm **GrassTouchers** • Trường Đại học Mở Hà Nội (FITHOU) • Olympic 2026*
 

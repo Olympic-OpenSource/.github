@@ -489,27 +489,27 @@ Các thành viên trực tiếp xây dựng và duy trì 4 kho mã nguồn của
   <tr>
     <td align="center" width="240">
       <a href="https://github.com/Matthew-dz">
-        <img src="https://github.com/Matthew-dz.png?size=160" width="120" alt="Bùi Thuận" /><br />
-        <sub><b>Bùi Thuận</b></sub>
+        <img src="https://github.com/Matthew-dz.png?size=160" width="120" alt="Bùi Minh Thuận" /><br />
+        <sub><b>Bùi Minh Thuận</b></sub>
       </a><br />
       <sub><i>Kiến trúc Lõi, Backend FastAPI, Plugins &amp; CI/CD</i></sub><br />
-      <sub><code>@Matthew-dz</code></sub>
+      <sub><a href="https://github.com/Matthew-dz"><code>@Matthew-dz</code></a></sub>
     </td>
     <td align="center" width="240">
       <a href="https://github.com/khoacuoiia">
-        <img src="https://github.com/khoacuoiia.png?size=160" width="120" alt="Khoa" /><br />
-        <sub><b>Khoa</b></sub>
+        <img src="https://github.com/khoacuoiia.png?size=160" width="120" alt="Nguyễn Hải Khoa" /><br />
+        <sub><b>Nguyễn Hải Khoa</b></sub>
       </a><br />
       <sub><i>Frontend React H-P-D-I, FinOps AI UI &amp; Metabase BI</i></sub><br />
-      <sub><code>@khoacuoiia</code></sub>
+      <sub><a href="https://github.com/khoacuoiia"><code>@khoacuoiia</code></a></sub>
     </td>
     <td align="center" width="240">
       <a href="https://github.com/Palaleatac">
-        <img src="https://github.com/Palaleatac.png?size=160" width="120" alt="Trung" /><br />
-        <sub><b>Trung</b></sub>
+        <img src="https://github.com/Palaleatac.png?size=160" width="120" alt="Vũ Quốc Trung" /><br />
+        <sub><b>Vũ Quốc Trung</b></sub>
       </a><br />
       <sub><i>Backend, Dữ liệu Mở, Chatbot RBAC, Kho RAG &amp; QA</i></sub><br />
-      <sub><code>@Palaleatac</code></sub>
+      <sub><a href="https://github.com/Palaleatac"><code>@Palaleatac</code></a></sub>
     </td>
   </tr>
 </table>

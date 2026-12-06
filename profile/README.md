@@ -173,7 +173,14 @@ sequenceDiagram
 
 ## 3. Cấu Trúc Các Repository Trong Hệ Sinh Thái
 
-### 3.1. Hạ Tầng Lõi (Layer 1) — `itasset-dxos-core`
+### 3.1. Hạ Tầng Lõi (Layer 1) — [itasset-dxos-core](https://github.com/Olympic-OpenSource/itasset-dxos-core)
+
+![Keycloak](https://img.shields.io/badge/Keycloak-25.0-4D4D4D?style=flat&logo=keycloak&logoColor=white)
+![Apache APISIX](https://img.shields.io/badge/Apache%20APISIX-3.9.1-E8433E?style=flat&logo=apache&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?style=flat&logo=postgresql&logoColor=white)
+![MinIO](https://img.shields.io/badge/MinIO-S3-C72E49?style=flat&logo=minio&logoColor=white)
+![n8n](https://img.shields.io/badge/n8n-2.49.7-EA4B71?style=flat&logo=n8n&logoColor=white)
+![Docker Compose](https://img.shields.io/badge/Docker%20Compose-v2-2496ED?style=flat&logo=docker&logoColor=white)
 
 Headless Core Platform chạy trên Docker network `dxos-net`, tích hợp 5 service chính và 3 Named Volumes:
 
@@ -188,7 +195,14 @@ itasset-dxos-core/
 └── README.md            # Tài liệu triển khai hạ tầng & PoF Lớp 1
 ```
 
-### 3.2. Logic Nghiệp Vụ & Dữ Liệu Mở (Layer 3) — `itasset-dxos-backend`
+### 3.2. Logic Nghiệp Vụ & Dữ Liệu Mở (Layer 3) — [itasset-dxos-backend](https://github.com/Olympic-OpenSource/itasset-dxos-backend)
+
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.115.6-009688?style=flat&logo=fastapi&logoColor=white)
+![Pydantic](https://img.shields.io/badge/Pydantic-2.10-E92063?style=flat&logo=pydantic&logoColor=white)
+![Qdrant](https://img.shields.io/badge/Qdrant-1.13.4-DC244C?style=flat)
+![Ollama](https://img.shields.io/badge/Ollama-0.5.13-000000?style=flat&logo=ollama&logoColor=white)
+![Pytest](https://img.shields.io/badge/Pytest-CI-0A9EDC?style=flat&logo=pytest&logoColor=white)
 
 FastAPI Domain API, bộ dữ liệu mở chuẩn hóa `/data/` và cụm microservice plugins cắm/rút nóng:
 
@@ -207,7 +221,14 @@ itasset-dxos-backend/
 └── docker-compose.yml   # Backend + Plugins (kèm profile plugin-finops: Qdrant, Ollama)
 ```
 
-### 3.3. Cổng Giao Diện H-P-D-I & BI (Layer 2) — `itasset-dxos-frontend`
+### 3.3. Cổng Giao Diện H-P-D-I & BI (Layer 2) — [itasset-dxos-frontend](https://github.com/Olympic-OpenSource/itasset-dxos-frontend)
+
+![React](https://img.shields.io/badge/React-19.3-61DAFB?style=flat&logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-7.0-3178C6?style=flat&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8.4-646CFF?style=flat&logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-v4-06B6D4?style=flat&logo=tailwindcss&logoColor=white)
+![Metabase](https://img.shields.io/badge/Metabase-0.50-509EE3?style=flat&logo=metabase&logoColor=white)
+![Nginx](https://img.shields.io/badge/Nginx-1.27-009639?style=flat&logo=nginx&logoColor=white)
 
 Giao diện người dùng React 19 Enterprise SaaS Light Mode, tích hợp Keycloak PKCE S256 và Metabase BI:
 
@@ -224,7 +245,11 @@ itasset-dxos-frontend/
 └── integrations/chat-bot/ # bot_setup_guide.md, message_templates.json (Telegram Bot Inline Keyboard)
 ```
 
-### 3.4. Cổng Tài Liệu Kỹ Thuật (Docs Portal) — `itasset-document`
+### 3.4. Cổng Tài Liệu Kỹ Thuật (Docs Portal) — [itasset-document](https://github.com/Olympic-OpenSource/itasset-document)
+
+![MkDocs](https://img.shields.io/badge/Material%20for%20MkDocs-Docs-526CFE?style=flat&logo=materialformkdocs&logoColor=white)
+![Mermaid](https://img.shields.io/badge/Mermaid-Diagrams-FF3670?style=flat&logo=mermaid&logoColor=white)
+![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live-222222?style=flat&logo=githubpages&logoColor=white)
 
 Hệ thống tài liệu kỹ thuật tĩnh xuất bản tự động qua GitHub Pages:
 

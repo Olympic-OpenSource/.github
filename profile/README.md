@@ -2,9 +2,11 @@
 
 <div align="center">
 
-[![ITASSET & FINOPS](https://img.shields.io/badge/ITASSET%20%26%20FINOPS-0f172a?style=for-the-badge&labelColor=0f172a&color=0284c7)](#1-về-dự-án)
-[![OPEN-CORE PLATFORM](https://img.shields.io/badge/OPEN--CORE%20PLATFORM-0f172a?style=for-the-badge&labelColor=0f172a&color=16a34a)](#2-kiến-trúc-hệ-thống-h-p-d-i)
-[![OLP PMNM 2026](https://img.shields.io/badge/OLP%20PMNM%202026-0f172a?style=for-the-badge&labelColor=0f172a&color=4f46e5)](#13-đội-ngũ-phát-triển-olympic-opensource)
+<img src="./logo.png" alt="ITAsset & FinOps DX-OS Logo" width="130" />
+
+<br />
+
+[![ITASSET & FINOPS](https://img.shields.io/badge/ITASSET%20%26%20FINOPS-OPEN--CORE%20PLATFORM-0f172a?style=for-the-badge&labelColor=475569&color=0f172a)](#1-về-dự-án)
 
 # Nền Tảng Quản Trị Tài Sản CNTT & FinOps Mở (ITAsset & FinOps DX-OS)
 
@@ -479,15 +481,38 @@ Hệ sinh thái ITAsset & FinOps DX-OS được xây dựng dựa trên sự k�
 
 ---
 
-## 13. Đội Ngũ Phát Triển (Olympic-OpenSource)
+## 13. Đội Ngũ Phát Triển (`Olympic-OpenSource`)
 
 Dự án được thiết kế và hoàn thiện bởi các thành viên đội thi **Olympic-OpenSource**:
 
-| Thành viên | Vai trò phụ trách chính | Phạm vi kho lưu trữ |
-|---|---|---|
-| **Thuận (Matthew-dz)** | Core & Backend Architect | `itasset-dxos-core`, `itasset-dxos-backend` |
-| **Khoa (khoacuoiia)** | Frontend & BI/Chat Engineer | `itasset-dxos-frontend` |
-| **Trung (Palaleatac)** | Data, PoF & QA Lead | `itasset-document`, Hồ sơ pháp lý & Dữ liệu mở `/data/` |
+<table>
+  <tr>
+    <td align="center" width="220">
+      <a href="https://github.com/Matthew-dz">
+        <img src="https://github.com/Matthew-dz.png?size=160" width="120" alt="Thuận (Matthew-dz)" /><br />
+        <sub><b>Thuận (Matthew-dz)</b></sub>
+      </a><br />
+      <sub><i>Core &amp; Backend Architect</i></sub><br />
+      <sub><code>itasset-dxos-core</code> · <code>itasset-dxos-backend</code></sub>
+    </td>
+    <td align="center" width="220">
+      <a href="https://github.com/khoacuoiia">
+        <img src="https://github.com/khoacuoiia.png?size=160" width="120" alt="Khoa (khoacuoiia)" /><br />
+        <sub><b>Khoa (khoacuoiia)</b></sub>
+      </a><br />
+      <sub><i>Frontend &amp; BI/Chat Engineer</i></sub><br />
+      <sub><code>itasset-dxos-frontend</code></sub>
+    </td>
+    <td align="center" width="220">
+      <a href="https://github.com/Palaleatac">
+        <img src="https://github.com/Palaleatac.png?size=160" width="120" alt="Trung (Palaleatac)" /><br />
+        <sub><b>Trung (Palaleatac)</b></sub>
+      </a><br />
+      <sub><i>Data, PoF &amp; QA Lead</i></sub><br />
+      <sub><code>itasset-document</code> · <code>/data/</code></sub>
+    </td>
+  </tr>
+</table>
 
 ---
 

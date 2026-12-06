@@ -483,33 +483,33 @@ Hệ sinh thái ITAsset & FinOps DX-OS được xây dựng dựa trên sự k�
 
 ## 13. Đội Ngũ Phát Triển (`Olympic-OpenSource`)
 
-Dự án được thiết kế và hoàn thiện bởi các thành viên đội thi **Olympic-OpenSource**:
+Các thành viên trực tiếp xây dựng và duy trì 4 kho mã nguồn của hệ sinh thái **ITAsset & FinOps DX-OS**:
 
 <table>
   <tr>
-    <td align="center" width="220">
+    <td align="center" width="240">
       <a href="https://github.com/Matthew-dz">
-        <img src="https://github.com/Matthew-dz.png?size=160" width="120" alt="Thuận (Matthew-dz)" /><br />
-        <sub><b>Thuận (Matthew-dz)</b></sub>
+        <img src="https://github.com/Matthew-dz.png?size=160" width="120" alt="Bùi Thuận" /><br />
+        <sub><b>Bùi Thuận</b></sub>
       </a><br />
-      <sub><i>Core &amp; Backend Architect</i></sub><br />
-      <sub><code>itasset-dxos-core</code> · <code>itasset-dxos-backend</code></sub>
+      <sub><i>Kiến trúc Lõi, Backend FastAPI, Plugins &amp; CI/CD</i></sub><br />
+      <sub><code>@Matthew-dz</code></sub>
     </td>
-    <td align="center" width="220">
+    <td align="center" width="240">
       <a href="https://github.com/khoacuoiia">
-        <img src="https://github.com/khoacuoiia.png?size=160" width="120" alt="Khoa (khoacuoiia)" /><br />
-        <sub><b>Khoa (khoacuoiia)</b></sub>
+        <img src="https://github.com/khoacuoiia.png?size=160" width="120" alt="Khoa" /><br />
+        <sub><b>Khoa</b></sub>
       </a><br />
-      <sub><i>Frontend &amp; BI/Chat Engineer</i></sub><br />
-      <sub><code>itasset-dxos-frontend</code></sub>
+      <sub><i>Frontend React H-P-D-I, FinOps AI UI &amp; Metabase BI</i></sub><br />
+      <sub><code>@khoacuoiia</code></sub>
     </td>
-    <td align="center" width="220">
+    <td align="center" width="240">
       <a href="https://github.com/Palaleatac">
-        <img src="https://github.com/Palaleatac.png?size=160" width="120" alt="Trung (Palaleatac)" /><br />
-        <sub><b>Trung (Palaleatac)</b></sub>
+        <img src="https://github.com/Palaleatac.png?size=160" width="120" alt="Trung" /><br />
+        <sub><b>Trung</b></sub>
       </a><br />
-      <sub><i>Data, PoF &amp; QA Lead</i></sub><br />
-      <sub><code>itasset-document</code> · <code>/data/</code></sub>
+      <sub><i>Backend, Dữ liệu Mở, Chatbot RBAC, Kho RAG &amp; QA</i></sub><br />
+      <sub><code>@Palaleatac</code></sub>
     </td>
   </tr>
 </table>

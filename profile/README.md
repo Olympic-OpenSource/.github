@@ -78,8 +78,8 @@ flowchart TB
     subgraph L1["Tầng 1 — Lõi Headless Open-Core (itasset-dxos-core)"]
         APISIX["Apache APISIX Gateway (:9080)\nChặn /internal/* (403) | Rate-limit | OIDC JWKS"]
         KC["Keycloak 25 IAM (:8080)\nRealm: itasset-core | PKCE S256 | 4 Roles"]
-        PG["PostgreSQL 16 (:5432)\nFORCE RLS (app_user) | Sổ cái SHA-256 | BI (readonly_user)"]
-        MINIO["MinIO S3 (:9000/:9001)\nBuckets: policies, finops-reports"]
+        PG[("PostgreSQL 16 (:5432)\nFORCE RLS (app_user) | Sổ cái SHA-256 | BI (readonly_user)")]
+        MINIO[("MinIO S3 (:9000/:9001)\nBuckets: policies, finops-reports")]
         N8N["n8n Event Backbone (:5678)\n01_dxos_event_router | 02_dxos_alert_dispatcher"]
     end
 
@@ -89,7 +89,7 @@ flowchart TB
         P2["Plugin 2: infra-provisioner (:8002)\nCấp phát & Thu hồi Docker Container theo TTL"]
         subgraph PROF["Profile cắm nóng: plugin-finops"]
             P3["Plugin 3: finops-ai (:8003)\nTính toán tiết kiệm + Qdrant RAG + Ollama"]
-            QDRANT["Qdrant Vector DB (:6333)\nKho quy chế ISO 27001 / FinOps"]
+            QDRANT[("Qdrant Vector DB (:6333)\nKho quy chế ISO 27001 / FinOps")]
             OLLAMA["Ollama Local LLM (:11434)\nModel: qwen2.5:1.5b"]
         end
     end
@@ -280,8 +280,8 @@ flowchart TD
     end
 
     subgraph S3["3. Lưu Trữ & Ứng Dụng Nghiệp Vụ"]
-        DB["PostgreSQL 16 (assets, telemetry_metrics, cloud_pricing)"]
-        QD["Qdrant Vector DB (itasset_policies)"]
+        DB[("PostgreSQL 16\n(assets, telemetry_metrics, cloud_pricing)")]
+        QD[("Qdrant Vector DB\n(itasset_policies)")]
         MB["Metabase BI (4 Biểu đồ phân tích chi phí)"]
         AI["FinOps AI Engine (Phát hiện lãng phí & Thu hồi 1 chạm)"]
     end

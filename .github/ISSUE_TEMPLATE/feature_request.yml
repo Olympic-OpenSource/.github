@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: Apache-2.0
+name: Đề xuất tính năng (Feature Request)
+description: Đề xuất cải tiến nghiệp vụ ITAM, FinOps AI, BI hoặc tài liệu cho ITAsset & FinOps DX-OS.
+title: "[Feat]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Bài toán cần giải quyết
+      description: Mô tả nhu cầu nghiệp vụ hoặc giới hạn hiện tại.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Giải pháp đề xuất
+      description: Mô tả API, giao diện, plugin hoặc quy trình đề xuất (ưu tiên tách rời không sửa DB Core).
+    validations:
+      required: true
+  - type: checkboxes
+    id: compliance
+    attributes:
+      label: Cam kết tuân thủ Mã nguồn mở
+      options:
+        - label: Đề xuất tuân thủ giấy phép Apache-2.0 và không sử dụng thư viện độc quyền.
+          required: true

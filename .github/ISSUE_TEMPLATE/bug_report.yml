@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: Apache-2.0
+name: Báo lỗi phần mềm (Bug Report)
+description: Báo cáo lỗi chức năng, sai lệch dữ liệu, lỗi bảo mật hoặc lỗi giao diện trong hệ sinh thái ITAsset & FinOps DX-OS.
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Cảm ơn bạn đã đóng góp báo cáo lỗi cho **ITAsset & FinOps DX-OS**.
+        Lưu ý: Nếu là lỗ hổng bảo mật nghiêm trọng (rò rỉ secret, vượt quyền RBAC/RLS), vui lòng gửi riêng qua **GitHub Security Advisories**.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Phân hệ gặp lỗi
+      options:
+        - Lớp 1 — Core (itasset-dxos-core)
+        - Lớp 2 — Web Portal & BI (itasset-dxos-frontend)
+        - Lớp 3 — Backend API & Plugins (itasset-dxos-backend)
+        - Tài liệu kỹ thuật (itasset-document)
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Mô tả lỗi
+      description: Mô tả rõ hành vi lỗi và kết quả mong đợi.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Các bước tái hiện
+      placeholder: |
+        1. Đăng nhập bằng tài khoản (Staff / Lead / IT_Admin / FinOps)...
+        2. Truy cập trang hoặc gọi API...
+        3. Thao tác...
+        4. Quan sát lỗi...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log / Ảnh chụp màn hình / Môi trường
+      description: Dán thông báo lỗi (đảm bảo đã xóa JWT token, mật khẩu và secret).

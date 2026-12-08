@@ -79,12 +79,12 @@ flowchart TB
         APISIX["Apache APISIX Gateway (:9080)\nChặn /internal/* (403) | Rate-limit | OIDC JWKS"]
         KC["Keycloak 25 IAM (:8080)\nRealm: itasset-core | PKCE S256 | 4 Roles"]
         PG[("PostgreSQL 16 (:5432)\nFORCE RLS (app_user) | Sổ cái SHA-256 | BI (readonly_user)")]
-        MINIO[("MinIO S3 (:9000/:9001)\nBuckets: policies, finops-reports")]
+        MINIO[("MinIO S3 (:9000/:9001)\nBuckets: policies, finops-reports, invoices")]
         N8N["n8n Event Backbone (:5678)\n01_dxos_event_router | 02_dxos_alert_dispatcher"]
     end
 
     subgraph L3["Tầng 3 — Nghiệp Vụ, Plugins & Dữ Liệu Mở (itasset-dxos-backend)"]
-        BE["FastAPI Domain API (:8000)\nPoka-yoke Limits (422) | Audit Writer | /data/ Open Datasets"]
+        BE["FastAPI Domain API (:8000)\nPoka-yoke (422) | Metabase JWT | Hóa đơn QĐ 1450 | Audit Writer"]
         P1["Plugin 1: iam-lifecycle (:8001)\nKill-switch Keycloak + Gắn cờ ORPHANED"]
         P2["Plugin 2: infra-provisioner (:8002)\nCấp phát & Thu hồi Docker Container theo TTL"]
         subgraph PROF["Profile cắm nóng: plugin-finops"]
@@ -375,7 +375,7 @@ flowchart TD
 | Phân hệ | Phương thức & Endpoint | Quyền yêu cầu | Chức năng chính |
 |---|---|---|---|
 | **Hệ thống** | `GET /health` | Công khai | Kiểm tra kết nối CSDL và trạng thái sống của Backend |
-| **Tài sản** | `GET /assets` | Đã đăng nhập | Xem danh sách tài sản (Staff xem cá nhân/phòng ban, Admin xem toàn cục) |
+| **Tài sản** | `GET /assets` *(hỗ trợ `?mine=true`)* | Đã đăng nhập | Xem danh sách tài sản theo RLS; tham số `mine=true` lọc riêng tài sản của người gọi (`Lead`/`IT_Admin`/`FinOps`) |
 | **Tài sản** | `POST /assets` | `IT_Admin` | Khởi tạo tài sản mới trực tiếp vào hệ thống (ghi sổ cái SHA-256) |
 | **Nhân sự** | `GET /users` | Đã đăng nhập | Danh bạ nhân sự kèm phòng ban và số tài sản đang giữ (0 PII) |
 | **Yêu cầu** | `GET /requests` | Đã đăng nhập | Lịch sử đơn xin cấp tài nguyên theo phạm vi vai trò |
@@ -384,10 +384,12 @@ flowchart TD
 | **Nhân sự** | `POST /hr/offboard/{user_id}` | `IT_Admin` | Kích hoạt Kill-switch: khóa Keycloak, hủy phiên OIDC, chuyển tài sản `ORPHANED` |
 | **Kiểm toán** | `GET /audit/trail` | `Lead` / `IT_Admin` / `FinOps` | Xem nhật ký các giao dịch kèm mã băm `current_hash` |
 | **Kiểm toán** | `GET /audit/verify` | `Lead` / `IT_Admin` / `FinOps` | Kiểm chứng toàn vẹn chuỗi băm SHA-256 trong CSDL |
+| **Analytics BI** | `GET /analytics/embedded-url` | `FinOps` / `IT_Admin` / `Lead` | Ký JWT HS256 (hạn 600s) phía Backend trả URL nhúng Metabase BI an toàn qua APISIX |
 | **FinOps AI** | `GET /finops/status` | Đã đăng nhập | Kiểm tra trạng thái plugin FinOps AI và tổng mức tiết kiệm đang mở |
 | **FinOps AI** | `POST /finops/scan` | `FinOps` / `IT_Admin` | Kích hoạt phân tích lãng phí tài nguyên đám mây (Ollama + Qdrant) |
 | **FinOps AI** | `POST /finops/execute/{rec_id}` | `FinOps` / `IT_Admin` | Thực thi thu hồi 1 chạm có kiểm soát; cập nhật CSDL và ghi sổ cái |
-| **Trợ lý AI** | `POST /chatbot/ask` | Đã đăng nhập | Hỏi đáp ngữ cảnh FinOps và quy chế hệ thống có kiểm soát RBAC & lọc PII |
+| **Hóa đơn QĐ 1450** | `POST /invoices/validate`<br>`POST /invoices/export-xml`<br>`POST /invoices/generate-pdf` | `FinOps` / `IT_Admin` / `Lead` | Kiểm tra Poka-yoke (`422`), xuất XML QĐ 1450 kèm SHA-256 & đọc số tiền bằng chữ, xuất PDF Unicode (`fonts-dejavu-core`) lên MinIO trả Presigned URL 2 giờ (`UNSIGNED`) |
+| **Trợ lý AI** | `POST /chatbot/ask` | Đã đăng nhập | Hỏi đáp ngữ cảnh FinOps & quy chế (Groq tool-calling agent có RBAC server-side / Ollama / fallback xác định, hỗ trợ tiếng Việt không dấu & lọc PII) |
 
 ---
 

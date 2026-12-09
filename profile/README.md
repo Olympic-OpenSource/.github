@@ -12,9 +12,10 @@
 
 *"Hạ tầng lõi bất biến — Dập tắt Shadow IT — Tối ưu chi phí Cloud & SaaS bằng Trí tuệ Nhân tạo"*
 
-[![Website](https://img.shields.io/badge/Cổng%20Web-Live%20HTTPS-22c55e)](https://103.82.27.179.nip.io/)
+[![Website](https://img.shields.io/badge/Cổng%20Web-Live%20HTTPS-22c55e)](https://itasset.hou.edu.vn/)
 [![Docs](https://img.shields.io/badge/Tài%20liệu-GitHub%20Pages-0ea5e9?logo=github)](https://olympic-opensource.github.io/itasset-document/)
-[![Architecture](https://img.shields.io/badge/Kiến%20trúc-H--P--D--I-3b82f6)](#2-kiến-trúc-hệ-thống-h-p-d-i)
+[![Release](https://img.shields.io/badge/Phiên%20bản-v1.2.0-indigo)](https://github.com/Olympic-OpenSource/itasset-dxos-core/releases)
+[![Tests](https://img.shields.io/badge/Unit%20Tests-267%20Passed-16a34a)](#2-kiến-trúc-hệ-thống-h-p-d-i)
 [![License](https://img.shields.io/badge/Giấy%20phép-Apache%202.0-blue)](../LICENSE)
 
 **Ngôn ngữ:** Tiếng Việt | **Giấy phép:** Apache License 2.0 | **Đội ngũ:** Olympic-OpenSource
@@ -28,7 +29,7 @@
 >
 > **Chuẩn hóa hạ tầng lõi chuyển đổi số** • **Chấm dứt thất thoát chi phí Cloud & SaaS** • **Kiểm toán bất biến minh bạch 100%**
 >
-> - **Cổng Web Trực Tuyến:** [https://103.82.27.179.nip.io/](https://103.82.27.179.nip.io/)
+> - **Cổng Web Trực Tuyến (Official Domain):** [https://itasset.hou.edu.vn/](https://itasset.hou.edu.vn/) *(dự phòng: [https://103.82.27.179.nip.io/](https://103.82.27.179.nip.io/))*
 > - **Tài Liệu Kỹ Thuật Tập Trung:** [https://olympic-opensource.github.io/itasset-document/](https://olympic-opensource.github.io/itasset-document/)
 
 ---
@@ -118,6 +119,11 @@ flowchart TB
 ### 2.2. Điểm Độc Đáo Trong Thiết Kế
 
 - **Sổ cái kiểm toán chuỗi băm SHA-256 bất biến:** Mỗi sự kiện cấp phát, phê duyệt, thu hồi đều tính chuỗi băm `prev_hash -> current_hash` và serialize qua khóa giao dịch `pg_advisory_xact_lock()`. Trigger database chặn cứng mọi thao tác `UPDATE` và `DELETE` (`insufficient_privilege`). Kiểm chứng toàn vẹn trực tiếp bằng SQL gốc qua `/api/v1/audit/verify`.
+- **Đáp ứng trọn vẹn 4 nguyên lý kỹ thuật DX-OS (`v1.2.0`) & 267 Unit Tests (162 BE + 105 FE):**
+  - **(i) Vòng đời dữ liệu Nóng–Ấm–Lạnh (Lakehouse):** PostgreSQL OLTP → Metabase BI (`readonly_user`) → MinIO `datalake-cold` (`POST /api/v1/datalake/archive`, `.jsonl.gz` + SHA-256 manifest).
+  - **(ii) Hội tụ IT & OT (Digital Twin chuẩn ETSI NGSI-LD 1.8):** `GET /ngsi-ld/v1/entities` (`application/ld+json`) và `POST /ngsi-ld/v1/telemetry/ingest`.
+  - **(iii) Quản trị & Phả hệ dữ liệu (OpenLineage 2.0):** `GET /api/v1/governance/lineage` kèm chỉ số độ tươi telemetry (`<= 48h`) và trạng thái toàn vẹn chuỗi SHA-256.
+  - **(iv) Zero-Trust + Kiểm dịch biên mạng + GitOps:** Xác thực độc lập JWT **RS256 JWKS**, token phân quyền riêng từng plugin, `tecnativa/docker-socket-proxy` (`EXEC=0, VOLUMES=0, SWARM=0`), WAF APISIX (`uri-blocker`), kiểm dịch mã độc (`POST /api/v1/security/scan-file` + ClamAV profile `security-av`), Saga đối soát thu hồi FinOps và GitOps CI (`gitops-verify.yml`).
 - **Cách ly dữ liệu đa tầng RLS Fail-Closed:** PostgreSQL kích hoạt `FORCE ROW LEVEL SECURITY` trên bảng `assets` và `asset_requests` cho `app_user`. Phiên kết nối bắt buộc nạp biến ngữ cảnh `app.current_role` và `app.current_department_id`; nếu thiếu biến ngữ cảnh, database mặc định trả về 0 dòng. Metabase BI kết nối qua role `readonly_user` độc lập chỉ đọc.
 - **Quy chuẩn Poka-yoke & Kill-Switch tức thì:** Chặn đứng yêu cầu sandbox vượt quá `4 vCPU`, `4096 MB RAM` hoặc `14 ngày TTL`. Quy trình Offboarding nhân sự khóa Keycloak, hủy mọi phiên đăng nhập OIDC và chuyển toàn bộ tài sản liên quan sang `ORPHANED` trong vòng dưới 1 phút theo chuẩn ISO/IEC 27001 A.9.2.6.
 - **Trí tuệ nhân tạo FinOps AI cục bộ & Human-in-the-Loop:** Phát hiện máy ảo nhàn rỗi (`CPU < 5% trong 14 ngày`) và tài khoản SaaS `> 30 ngày`. Tiềm năng tiết kiệm được tính toán bằng logic xác định trên CSDL, trích xuất điều khoản quy chế qua Qdrant Vector DB và chờ cán bộ FinOps bấm xác nhận thu hồi 1 chạm.
